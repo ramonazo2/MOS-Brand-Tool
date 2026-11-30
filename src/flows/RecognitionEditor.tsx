@@ -126,13 +126,18 @@ export default function RecognitionEditor({
       const url = await toJpeg(previewRef.current, {
         backgroundColor: "#ffffff",
         fontEmbedCSS,
-        pixelRatio: 3,
+        canvasWidth: 1920,
+        canvasHeight: 1080,
+        pixelRatio: 1,
         quality: 0.96,
       })
       const link = document.createElement("a")
       link.download = "mosaic-inspire-recognition.jpg"
       link.href = url
       link.click()
+    } catch (error) {
+      console.error("Could not export recognition JPG:", error)
+      window.alert("Could not export the JPG. Please try again.")
     } finally {
       setExporting(false)
     }

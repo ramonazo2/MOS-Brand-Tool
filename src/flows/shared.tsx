@@ -25,7 +25,7 @@ export type VerticalTemplate = "full-bleed" | "gradient-photo" | "image-top" | "
 export type VivaTemplate = "split-image" | "content-heavy" | "text-led"
 export type RecognitionTemplate = "photo" | "no-photo"
 export type MosaicColor = "maize-green" | "deep-green" | "gray-green" | "deep-blue" | "khaki" | "sky-blue"
-export type MosaicPattern = "none" | "people" | "helmet" | "Heart"
+export type MosaicPattern = "none" | "people" | "helmet" | "heart"
 
 export interface RecognitionData {
   name: string

@@ -180,8 +180,11 @@ button {
   position: absolute;
   z-index: 0;
   inset: 0;
-  background: center / cover no-repeat url('/assets/7fccf.png');
-  opacity: .75;
+  background-color: #f9faf8;
+  background-image:
+    linear-gradient(rgba(96, 116, 105, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 116, 105, .07) 1px, transparent 1px);
+  background-size: 60px 60px;
   pointer-events: none;
 }
 
@@ -1166,9 +1169,7 @@ button {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  background-color: rgba(238, 241, 238, .84);
-  background-image: radial-gradient(rgba(214, 220, 216, .85) 0.7px, transparent 0.7px);
-  background-size: 16px 16px;
+  background: transparent;
 }
 
 .preview-toolbar {

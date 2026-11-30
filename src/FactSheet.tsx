@@ -3,9 +3,9 @@ import imgLogoTab from "@/imports/EditableFactSheetApp/85bb0f90b6d6b1a7fe67b6f3f
 import imgDefaultPhoto from "@/imports/EditableFactSheetApp/e42587ddd4e5acdc0675039c91f07b1244f54a52.png"
 import svgPaths from "@/imports/InfographicMosaicSkEconomicImpact/svg-tecvhvavyo"
 
-// A4 at 96 dpi
-export const PAGE_W = 794
-export const PAGE_H = 1123
+// US Letter at 96 dpi
+export const PAGE_W = 816
+export const PAGE_H = 1056
 
 // ── exact values from the Figma import ──────────────────────────────────────
 const LABEL_SIZE = 17.311 // field subheading px
@@ -233,6 +233,7 @@ const FactSheet = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
         height: PAGE_H,
         fontFamily: "'Open Sans', sans-serif",
         overflow: "hidden",
+        overflowWrap: "anywhere",
         position: "relative",
         backgroundColor: "#fff",
         display: "flex",
@@ -388,8 +389,10 @@ const FactSheet = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
 
       {/* ── FACT FIELDS (single full-width column) ───────────────── */}
       <div
+        className="fact-sheet-fields"
         style={{
           flex: 1,
+          minHeight: 0,
           backgroundColor: "#fff",
           borderRight: "0.962px solid #ddeaf3",
           overflowY: "hidden",

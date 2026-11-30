@@ -309,13 +309,18 @@ export default function CampaignEditor({
       const url = await toJpeg(previewRef.current, {
         backgroundColor: "#ffffff",
         fontEmbedCSS,
-        pixelRatio: 3,
+        ...(preview === "viva"
+          ? { canvasWidth: 1920, canvasHeight: 1080, pixelRatio: 1 }
+          : { pixelRatio: 3 }),
         quality: 0.96,
       })
       const link = document.createElement("a")
       link.download = `mosaic-${preview}-${type.toLowerCase().replace(/\s+/g, "-")}.jpg`
       link.href = url
       link.click()
+    } catch (error) {
+      console.error("Could not export JPG:", error)
+      window.alert("Could not export the JPG. Please try again.")
     } finally {
       setExporting(null)
     }

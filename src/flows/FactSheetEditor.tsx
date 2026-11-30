@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { getFontEmbedCSS, toJpeg } from "html-to-image"
 import FactSheet, { PAGE_H, PAGE_W, type FactSheetData } from "../FactSheet"
 import { Icon, factFields, DEFAULT_FACT_DATA } from "./shared"
@@ -17,6 +17,7 @@ export default function FactSheetEditor({
   const fileRef = useRef<HTMLInputElement>(null)
   const [scale, setScale] = useState(0.65)
   const [exporting, setExporting] = useState(false)
+  const [contentTooLong, setContentTooLong] = useState(false)
 
   const computeScale = useCallback(() => {
     if (!previewAreaRef.current) return
@@ -30,6 +31,34 @@ export default function FactSheetEditor({
     window.addEventListener("resize", computeScale)
     return () => window.removeEventListener("resize", computeScale)
   }, [computeScale])
+
+  useLayoutEffect(() => {
+    const sheet = sheetRef.current
+    const fields = sheet?.querySelector<HTMLElement>(".fact-sheet-fields")
+    if (!sheet || !fields) return
+
+    let active = true
+    const checkFit = () => {
+      if (!active) return
+      setContentTooLong(
+        sheet.scrollHeight > sheet.clientHeight + 1 ||
+        sheet.scrollWidth > sheet.clientWidth + 1 ||
+        fields.scrollHeight > fields.clientHeight + 1 ||
+        fields.scrollWidth > fields.clientWidth + 1,
+      )
+    }
+    const observer = new ResizeObserver(checkFit)
+    observer.observe(sheet)
+    observer.observe(fields)
+    checkFit()
+    void document.fonts.ready.then(checkFit)
+    document.fonts.addEventListener("loadingdone", checkFit)
+    return () => {
+      active = false
+      observer.disconnect()
+      document.fonts.removeEventListener("loadingdone", checkFit)
+    }
+  }, [data])
 
   const update = (key: keyof FactSheetData, value: string) =>
     onData({ ...data, [key]: value })
@@ -62,6 +91,9 @@ export default function FactSheetEditor({
       link.download = "mosaic-site-fact-sheet.jpg"
       link.href = url
       link.click()
+    } catch (error) {
+      console.error("Could not export fact sheet JPG:", error)
+      window.alert("Could not export the fact sheet JPG. Please try again.")
     } finally {
       setExporting(false)
     }
@@ -70,14 +102,17 @@ export default function FactSheetEditor({
   const printPdf = () => {
     if (!sheetRef.current) return
     const printWindow = window.open("", "_blank", "width=900,height=1200")
-    if (!printWindow) return
+    if (!printWindow) {
+      window.alert("Allow pop-ups to export the fact sheet PDF.")
+      return
+    }
     const styles = Array.from(
       document.head.querySelectorAll("style, link[rel='stylesheet']"),
     )
       .map((node) => node.outerHTML)
       .join("")
     printWindow.document.write(
-      `<html><head>${styles}<style>@page{size:A4;margin:0}body{margin:0}</style></head><body>${sheetRef.current.outerHTML}</body></html>`,
+      `<html><head>${styles}<style>@page{size:letter;margin:0}body{margin:0}</style></head><body>${sheetRef.current.outerHTML}</body></html>`,
     )
     printWindow.document.close()
     printWindow.onload = () => printWindow.print()
@@ -165,14 +200,20 @@ export default function FactSheetEditor({
           </div>
         </div>
         <div className="export-bar">
-          <span>US Letter · Brand-approved layout</span>
+          {contentTooLong ? (
+            <span className="poster-copy-error" role="alert">
+              Shorten the text to fit the fact sheet before exporting.
+            </span>
+          ) : (
+            <span>US Letter · Brand-approved layout</span>
+          )}
           <div className="button-row">
-            <button className="secondary-button" onClick={printPdf}>
+            <button className="secondary-button" disabled={contentTooLong || exporting} onClick={printPdf}>
               Export PDF
             </button>
             <button
               className="primary-button"
-              disabled={exporting}
+              disabled={exporting || contentTooLong}
               onClick={exportJpg}
             >
               <Icon name="download" size={15} />{" "}
