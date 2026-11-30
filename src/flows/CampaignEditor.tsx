@@ -185,6 +185,7 @@ function PosterPreview({
 
 export default function CampaignEditor({
   breadcrumbs,
+  backButton,
   channel,
   type,
   response,
@@ -193,6 +194,7 @@ export default function CampaignEditor({
   onData,
 }: {
   breadcrumbs: React.ReactNode
+  backButton: React.ReactNode
   channel: Channel
   type: CommunicationType
   response: string
@@ -653,23 +655,26 @@ export default function CampaignEditor({
       <main className="preview-workspace">
         <div className="preview-toolbar">
           {breadcrumbs}
-          <div className="preview-tabs">
-            {channel !== "poster" && (
-              <button
-                className={preview === "viva" ? "active" : ""}
-                onClick={() => setPreview("viva")}
-              >
-                Viva Engage
-              </button>
-            )}
-            {channel !== "viva" && (
-              <button
-                className={preview === "poster" ? "active" : ""}
-                onClick={() => setPreview("poster")}
-              >
-                Poster
-              </button>
-            )}
+          <div className="preview-toolbar-actions">
+            <div className="preview-tabs">
+              {channel !== "poster" && (
+                <button
+                  className={preview === "viva" ? "active" : ""}
+                  onClick={() => setPreview("viva")}
+                >
+                  Viva Engage
+                </button>
+              )}
+              {channel !== "viva" && (
+                <button
+                  className={preview === "poster" ? "active" : ""}
+                  onClick={() => setPreview("poster")}
+                >
+                  Poster
+                </button>
+              )}
+            </div>
+            {backButton}
           </div>
         </div>
         <div className={`artboard-stage ${preview}`}>

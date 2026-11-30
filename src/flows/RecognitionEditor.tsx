@@ -86,10 +86,12 @@ function RecognitionPreview({
 
 export default function RecognitionEditor({
   breadcrumbs,
+  backButton,
   data,
   onData,
 }: {
   breadcrumbs: React.ReactNode
+  backButton: React.ReactNode
   data: RecognitionData
   onData: (data: RecognitionData) => void
 }) {
@@ -237,7 +239,7 @@ export default function RecognitionEditor({
       <main className="preview-workspace">
         <div className="preview-toolbar">
           {breadcrumbs}
-          <strong>Viva Engage</strong>
+          {backButton}
         </div>
         <div className="artboard-stage viva">
           <div ref={previewRef} className="export-surface">

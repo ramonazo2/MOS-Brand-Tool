@@ -2,12 +2,14 @@ import { Icon, channelOptions, type Channel, type CommunicationType } from "./sh
 
 export default function OutputSelection({
   breadcrumbs,
+  backButton,
   channel,
   type,
   onChannel,
   onContinue,
 }: {
   breadcrumbs: React.ReactNode
+  backButton: React.ReactNode
   channel: Channel | null
   type: CommunicationType
   onChannel: (value: Channel) => void
@@ -27,7 +29,7 @@ export default function OutputSelection({
             </span>
             <div>
               <small>Communication type</small>
-              <strong>{type}</strong>
+              {backButton}
             </div>
           </li>
           <li className="active">

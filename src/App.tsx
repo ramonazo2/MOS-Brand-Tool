@@ -4,7 +4,7 @@ import OutputSelection from "./flows/OutputSelection"
 import CampaignEditor from "./flows/CampaignEditor"
 import RecognitionEditor from "./flows/RecognitionEditor"
 import FactSheetEditor from "./flows/FactSheetEditor"
-import { DEFAULT_CAMPAIGN, DEFAULT_EVENT_CAMPAIGN, DEFAULT_RECOGNITION_DATA, DEFAULT_FACT_DATA, type View, type Channel, type CreationType } from "./flows/shared"
+import { DEFAULT_CAMPAIGN, DEFAULT_EVENT_CAMPAIGN, DEFAULT_RECOGNITION_DATA, DEFAULT_FACT_DATA, Icon, type View, type Channel, type CreationType } from "./flows/shared"
 
 function Breadcrumbs({
   crumbs,
@@ -63,6 +63,19 @@ export default function App() {
   }
 
   const goHome = () => navigate("home")
+  const backToOutput = view === "campaign" && communicationType !== "Recognition (Inspire)"
+  const backLabel = backToOutput ? "Back to choose output" : "Back to home"
+  const backButton = (
+    <button
+      type="button"
+      className="back-button"
+      aria-label={backLabel}
+      title={backLabel}
+      onClick={() => navigate(backToOutput ? "setup" : "home")}
+    >
+      <Icon name="back" size={18} />
+    </button>
+  )
 
   const title =
     view === "home"
@@ -112,6 +125,7 @@ export default function App() {
           {view === "setup" && communicationType && (
             <OutputSelection
               breadcrumbs={breadcrumbs}
+              backButton={backButton}
               channel={channel}
               type={communicationType}
               onChannel={setChannel}
@@ -125,6 +139,7 @@ export default function App() {
             communicationType === "Recognition (Inspire)" && (
               <RecognitionEditor
                 breadcrumbs={breadcrumbs}
+                backButton={backButton}
                 data={recognitionData}
                 onData={setRecognitionData}
               />
@@ -135,6 +150,7 @@ export default function App() {
             communicationType !== "Recognition (Inspire)" && (
               <CampaignEditor
                 breadcrumbs={breadcrumbs}
+                backButton={backButton}
                 channel={channel}
                 type={communicationType}
                 response={response}
@@ -152,7 +168,7 @@ export default function App() {
               />
             )}
           {view === "factsheet" && (
-            <FactSheetEditor breadcrumbs={breadcrumbs} data={factData} onData={setFactData} />
+            <FactSheetEditor breadcrumbs={breadcrumbs} backButton={backButton} data={factData} onData={setFactData} />
           )}
         </div>
       </div>

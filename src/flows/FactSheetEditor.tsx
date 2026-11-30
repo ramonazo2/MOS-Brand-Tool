@@ -5,10 +5,12 @@ import { Icon, factFields, DEFAULT_FACT_DATA } from "./shared"
 
 export default function FactSheetEditor({
   breadcrumbs,
+  backButton,
   data,
   onData,
 }: {
   breadcrumbs: React.ReactNode
+  backButton: React.ReactNode
   data: FactSheetData
   onData: (data: FactSheetData) => void
 }) {
@@ -177,7 +179,7 @@ export default function FactSheetEditor({
       <main className="preview-workspace fact-workspace">
         <div className="preview-toolbar">
           {breadcrumbs}
-          <strong>Site fact sheet</strong>
+          {backButton}
         </div>
         <div ref={previewAreaRef} className="fact-stage">
           <div

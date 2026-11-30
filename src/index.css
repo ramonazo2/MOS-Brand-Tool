@@ -397,6 +397,10 @@ button {
   min-height: 0;
 }
 
+.setup-layout {
+  align-items: center;
+}
+
 .outline-panel,
 .field-panel {
   width: 274px;
@@ -409,6 +413,8 @@ button {
   display: flex;
   flex-direction: column;
   padding: 28px 22px;
+  height: 100%;
+  justify-content:center;
 }
 
 .panel-label {
@@ -521,8 +527,10 @@ button {
   overflow-y: auto;
   width: 100%;
   max-width: 900px;
+  height: fit-content;
   margin: 0 auto;
   padding: 48px clamp(32px, 6vw, 84px);
+  background-color: var(--mosaic-white)
 }
 
 .setup-section {
@@ -1176,7 +1184,6 @@ button {
   min-height: 48px;
   flex: 0 0 auto;
   padding: 8px 20px;
-  background: rgba(250, 251, 249, .92);
   border-bottom: 1px solid #dce1de;
   display: flex;
   flex-wrap: wrap;
@@ -1188,6 +1195,39 @@ button {
 
 .setup-toolbar {
   margin-bottom: 32px;
+}
+
+.preview-workspace > .preview-toolbar {
+  background: var(--mosaic-white);
+}
+
+.preview-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 1px solid #dce1de;
+  border-radius: 50%;
+  background: #fff;
+  color: #173d4b;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  background: #f0f7f8;
+}
+
+.back-button:focus-visible {
+  outline: 2px solid #0291c0;
+  outline-offset: 2px;
 }
 
 .preview-tabs {

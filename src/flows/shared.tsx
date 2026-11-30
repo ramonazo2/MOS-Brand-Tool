@@ -6,7 +6,7 @@ export type Channel = "viva" | "poster" | "both"
 export type CommunicationType = "Event promotion" | "Recognition (Inspire)" | "Announcements & campaigns"
 export type CreationType = CommunicationType | "Site fact sheet"
 
-export type IconName = "home" | "plus" | "document" | "template" | "settings" | "viva" | "poster" | "both" | "fact" | "arrow" | "check" | "download"
+export type IconName = "home" | "plus" | "document" | "template" | "settings" | "viva" | "poster" | "both" | "fact" | "arrow" | "back" | "check" | "download"
 
 export interface CampaignData {
   eyebrow: string
@@ -250,6 +250,7 @@ export function Icon({ name, size = 18 }: IconProps) {
         <path d="M5 12h14M14 7l5 5-5 5" />
       </>
     ),
+    back: <path d="M19 12H5m5-5-5 5 5 5" />,
     check: <path d="m5 12 4 4L19 6" />,
     download: (
       <>
