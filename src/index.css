@@ -182,8 +182,8 @@ button {
   inset: 0;
   background-color: #f9faf8;
   background-image:
-    linear-gradient(rgba(96, 116, 105, .07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(96, 116, 105, .07) 1px, transparent 1px);
+    linear-gradient(#f5f5f5 1px, transparent 1px),
+    linear-gradient(90deg, #f5f5f5 1px, transparent 1px);
   background-size: 60px 60px;
   pointer-events: none;
 }
@@ -685,9 +685,9 @@ button {
   justify-content: flex-end;
 }
 
-.primary-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+.home-footer .primary-button:disabled {
+  opacity: .25;
+  cursor: default;
 }
 
 .setup-footer p {
@@ -1903,6 +1903,10 @@ button {
   color: var(--mosaic-white);
 }
 
+.poster-artboard.mosaic-bg-maize-green {
+  color: var(--mosaic-black);
+}
+
 .poster-image-top .approved-poster-copy p,
 .poster-pattern-light .approved-poster-copy p {
   color: inherit;
@@ -1970,6 +1974,10 @@ button {
   font-size: calc(3.8cqw * var(--poster-copy-scale, 1));
   line-height: 1.3;
   overflow-wrap: anywhere;
+}
+
+.poster-artboard.mosaic-bg-maize-green .event-poster-date {
+  background: var(--mosaic-bright-green);
 }
 
 .event-poster-location {
