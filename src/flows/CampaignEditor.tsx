@@ -609,6 +609,15 @@ export default function CampaignEditor({
                   </button>
                 )}
               </div>
+              <a
+                className="campaign-image-library-DAM"
+                href="https://otmm.mosaicco.com/otmm/go/collection/c2c467439a9bbbad680d03615bf904fee34bfb14"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Explore Mosaic Photo Selects (opens in a new tab)"
+              >
+                Explore Mosaic Photo Selects
+              </a>
               <input
                 hidden
                 ref={imageInputRef}

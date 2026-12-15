@@ -1171,6 +1171,36 @@ button {
   cursor: pointer;
 }
 
+.campaign-image-library {
+  display: block;
+  margin-top: 6px;
+  border: 1px solid #ccd5d2;
+  background: #fff;
+  padding: 7px 5px;
+  color: #496069;
+  font-size: 8px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.campaign-image-library-DAM {
+  display: block;
+  margin-top: 6px;
+  border: 1px solid #ccd5d2;
+  background: #3a3a3a;
+  padding: 7px 5px;
+  color: var(--mosaic-white);
+  font-size: 8px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.campaign-image-library:hover,
+.campaign-image-library:focus-visible {
+  border-color: #0291c0;
+  text-decoration: underline;
+}
+
 .preview-workspace {
   flex: 1;
   min-width: 0;
