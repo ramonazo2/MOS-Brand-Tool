@@ -11,6 +11,7 @@ function VivaPreview({
   textColor,
   contentPattern,
   textPattern,
+  isEvent,
 }: {
   data: CampaignData
   template: VivaTemplate
@@ -19,6 +20,7 @@ function VivaPreview({
   textColor: MosaicColor
   contentPattern: MosaicPattern
   textPattern: MosaicPattern
+  isEvent: boolean
 }) {
   const getPatternAsset = (pattern: MosaicPattern, contentHeavy = false) => {
     if (pattern === "none") return ""
@@ -34,7 +36,7 @@ function VivaPreview({
     const points = data.bulletPoints.split("\n").filter(Boolean)
     return (
       <div
-        className={`viva-artboard viva-content-system mosaic-bg-${panelColor}`}
+        className={`viva-artboard viva-content-system mosaic-bg-${panelColor} ${isEvent ? "viva-event-content" : ""}`}
       >
         <MosaicLogo wide />
         <section className="content-system-primary">
@@ -697,6 +699,7 @@ export default function CampaignEditor({
                 textColor={textColor}
                 contentPattern={contentPattern}
                 textPattern={textPattern}
+                isEvent={type === "Event promotion"}
               />
             ) : (
               <PosterPreview

@@ -1470,6 +1470,10 @@ button {
   overflow: hidden;
 }
 
+.viva-event-content.mosaic-bg-gray-green .content-system-panel {
+  color: var(--mosaic-white);
+}
+
 .content-system-panel h3,
 .content-system-panel ul {
   position: absolute;
@@ -1503,6 +1507,10 @@ button {
   letter-spacing: -.0375cqw;
   overflow: hidden;
   overflow-wrap: anywhere;
+}
+
+.viva-event-content .content-system-panel ul {
+  list-style-type: disc;
 }
 
 .system-pattern {
